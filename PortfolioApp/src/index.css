@@ -1,0 +1,222 @@
+:root {
+  --bg-color: #050505;
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --accent-1: #00f0ff;
+  --accent-2: #ff003c;
+  --card-bg: rgba(255, 255, 255, 0.03);
+  --card-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(0, 240, 255, 0.1), transparent 25%),
+    radial-gradient(circle at 85% 30%, rgba(255, 0, 60, 0.1), transparent 25%);
+}
+
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+h1.main-title {
+  text-align: center;
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 4rem;
+  background: linear-gradient(to right, var(--accent-1), #fff, var(--accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -1px;
+}
+
+.profiles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 4rem;
+  margin-bottom: 6rem;
+}
+
+/* 3D Tilt Card Base */
+.tilt-card-wrapper {
+  perspective: 1000px;
+}
+
+.tilt-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  transition: transform 0.1s ease-out;
+  transform-style: preserve-3d;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.profile-img-container {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  padding: 5px;
+  background: linear-gradient(45deg, var(--accent-1), var(--accent-2));
+  margin-bottom: 1.5rem;
+  transform: translateZ(30px);
+}
+
+.profile-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #111;
+}
+
+.profile-name {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  transform: translateZ(20px);
+}
+
+.profile-role {
+  font-size: 1.2rem;
+  color: var(--accent-1);
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transform: translateZ(15px);
+}
+
+.profile-details {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  transform: translateZ(10px);
+}
+
+.social-links {
+  display: flex;
+  gap: 1rem;
+  transform: translateZ(25px);
+}
+
+.social-icon {
+  color: white;
+  background: rgba(255,255,255,0.05);
+  padding: 0.8rem;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.social-icon:hover {
+  background: var(--accent-1);
+  color: #000;
+  box-shadow: 0 0 15px var(--accent-1);
+}
+
+/* Services Section */
+.services-section {
+  text-align: center;
+}
+
+.services-title {
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  font-weight: 600;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.advanced-service-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 3rem 2rem;
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.advanced-service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: 20px;
+  padding: 1.5px;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.8) 0%, rgba(255, 0, 60, 0.8) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.advanced-service-card:hover {
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 20px 40px rgba(0, 240, 255, 0.15);
+}
+
+.advanced-service-card:hover::before {
+  opacity: 1;
+}
+
+.advanced-service-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-style: preserve-3d;
+  position: relative;
+  z-index: 2;
+}
+
+.service-icon {
+  color: var(--accent-1);
+  margin-bottom: 1.5rem;
+  transition: filter 0.3s ease;
+}
+
+.advanced-service-card:hover .service-icon {
+  filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.8));
+}
+
+.service-name {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  transition: color 0.3s ease;
+}
+
+.advanced-service-card:hover .service-name {
+  color: var(--accent-1);
+  text-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+}
+
+.service-desc {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}

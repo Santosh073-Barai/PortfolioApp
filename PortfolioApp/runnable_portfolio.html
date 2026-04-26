@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nexus Collective | Premium Digital Agency</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- React via CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <!-- Babel for parsing JSX -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    :root {
+      --bg-color: #030303;
+      --text-primary: #ffffff;
+      --text-secondary: #a0a0a0;
+      --accent-1: #00f0ff;
+      --accent-2: #ff003c;
+      --card-bg: rgba(255, 255, 255, 0.02);
+      --card-border: rgba(255, 255, 255, 0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(0, 240, 255, 0.05), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(255, 0, 60, 0.05), transparent 25%);
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(3, 3, 3, 0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--card-border);
+      z-index: 1000;
+      padding: 1.5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-logo { font-size: 1.8rem; font-weight: 800; color: #fff; text-decoration: none; letter-spacing: -1px; }
+    .nav-logo span { color: var(--accent-1); }
+    .nav-links { display: flex; gap: 2.5rem; }
+    .nav-links a { color: var(--text-secondary); text-decoration: none; font-weight: 600; transition: color 0.3s; font-size: 1rem; }
+    .nav-links a:hover { color: #fff; }
+    @media (max-width: 768px) { .nav-links { display: none; } }
+
+    .app-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding-top: 6rem;
+    }
+    .hero-badge {
+      background: rgba(0, 240, 255, 0.1);
+      color: var(--accent-1);
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      border: 1px solid rgba(0, 240, 255, 0.2);
+      margin-bottom: 2rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+    }
+    .hero-title {
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #fff 0%, #a0a0a0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -2px;
+    }
+    .hero-title span {
+      background: linear-gradient(to right, var(--accent-1), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-subtitle {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin-bottom: 3.5rem;
+      line-height: 1.8;
+    }
+    .hero-cta { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+    .btn-primary, .btn-secondary {
+      padding: 1.2rem 3rem;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-size: 1.1rem;
+    }
+    .btn-primary {
+      background: linear-gradient(45deg, var(--accent-1), #00a2ff);
+      color: #000;
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 240, 255, 0.4); }
+    .btn-secondary {
+      background: var(--card-bg);
+      color: #fff;
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(10px);
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.05); border-color: #fff; transform: translateY(-3px); }
+
+    /* Tech Marquee */
+    .tech-marquee {
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 3rem 0;
+      border-top: 1px solid var(--card-border);
+      border-bottom: 1px solid var(--card-border);
+      background: rgba(0,0,0,0.5);
+      margin-bottom: 6rem;
+    }
+    .tech-track {
+      display: inline-block;
+      animation: marquee 25s linear infinite;
+    }
+    .tech-track span {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: rgba(255,255,255,0.05);
+      margin: 0 4rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transition: color 0.3s;
+    }
+    .tech-track span:hover { color: var(--accent-1); }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    /* Shared Section Styles */
+    .section-container {
+      padding-top: 6rem;
+      padding-bottom: 6rem;
+    }
+    
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-label { color: var(--accent-1); font-weight: 600; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem; display: block; font-size: 0.9rem;}
+    .section-title {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(to right, #fff, #a0a0a0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -1px;
+    }
+
+    /* Hero Profiles Grid */
+    .profiles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 4rem;
+    }
+
+    /* 3D Tilt Card Base */
+    .tilt-card-wrapper { perspective: 1000px; }
+    .tilt-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+      border: 1px solid var(--card-border);
+      border-radius: 30px;
+      padding: 3rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      backdrop-filter: blur(20px);
+      transition: transform 0.1s ease-out;
+      transform-style: preserve-3d;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+      height: 100%;
+    }
+
+    .profile-img-container {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      padding: 6px;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      margin-bottom: 2rem;
+      transform: translateZ(40px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    .profile-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background-color: #111; }
+    .profile-name { font-size: 2.2rem; font-weight: 700; margin-bottom: 0.5rem; transform: translateZ(30px); letter-spacing: -1px; }
+    .profile-role { font-size: 1.1rem; color: var(--accent-1); margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 3px; font-weight: 600; transform: translateZ(20px); }
+    .profile-details { color: var(--text-secondary); line-height: 1.7; margin-bottom: 2.5rem; transform: translateZ(10px); font-size: 1.05rem; }
+
+    .social-links { display: flex; gap: 1rem; transform: translateZ(35px); }
+    .social-icon {
+      color: #fff;
+      background: rgba(255,255,255,0.05);
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      border: 1px solid var(--card-border);
+    }
+    .social-icon:hover { background: var(--accent-1); color: #000; box-shadow: 0 0 20px var(--accent-1); border-color: var(--accent-1); transform: translateY(-3px); }
+
+    /* About Section */
+    .about-content {
+      background: url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.1)"/></svg>');
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 30px;
+      padding: 5rem;
+      backdrop-filter: blur(20px);
+      text-align: center;
+      line-height: 1.9;
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
+    }
+    .about-content strong { color: #fff; font-size: 1.35rem; font-weight: 600; }
+    @media (max-width: 768px) { .about-content { padding: 3rem 2rem; } }
+
+    /* Services Section */
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+    .service-card {
+      background: linear-gradient(to bottom right, rgba(255,255,255,0.03), transparent);
+      border: 1px solid var(--card-border);
+      padding: 3rem 2.5rem;
+      border-radius: 24px;
+      transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      cursor: pointer;
+    }
+    .service-card:hover { transform: translateY(-10px); background: rgba(255,255,255,0.05); border-color: var(--accent-1); box-shadow: 0 20px 40px rgba(0, 240, 255, 0.1); }
+    
+    .service-card.expanded {
+      grid-column: 1 / -1;
+      transform: scale(1.02);
+      background: rgba(255,255,255,0.05);
+      border-color: var(--accent-1);
+      box-shadow: 0 20px 50px rgba(0, 240, 255, 0.15);
+      display: flex;
+      flex-direction: row;
+      gap: 3rem;
+      align-items: center;
+      text-align: left;
+    }
+    @media (max-width: 900px) {
+      .service-card.expanded { flex-direction: column; text-align: center; }
+    }
+    
+    .service-details { display: none; animation: fade 0.5s ease forwards; }
+    .service-card.expanded .service-details {
+      display: block;
+      border-left: 1px solid var(--card-border);
+      padding-left: 3rem;
+      flex: 1;
+    }
+    @media (max-width: 900px) {
+      .service-card.expanded .service-details { border-left: none; border-top: 1px solid var(--card-border); padding-left: 0; padding-top: 2rem; }
+    }
+    .service-details h4 { font-size: 1.3rem; color: #fff; margin-bottom: 1rem; }
+    .service-details ul { list-style: none; text-align: left; }
+    .service-details li { margin-bottom: 1rem; color: var(--text-secondary); display: flex; align-items: center; gap: 12px; font-size: 1.05rem;}
+    .service-details li i { color: var(--accent-1); font-size: 1rem; }
+    
+    .close-btn { display: none; color: var(--text-secondary); cursor: pointer; transition: color 0.3s; margin-top: 1.5rem; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px; font-weight: bold;}
+    .close-btn:hover { color: #fff; }
+    .service-card.expanded .close-btn { display: inline-block; }
+
+    .service-icon { color: var(--accent-1); font-size: 3rem; margin-bottom: 2rem; display: inline-block; padding: 1rem; background: rgba(0, 240, 255, 0.1); border-radius: 20px; }
+    .service-card.expanded .service-icon { margin-bottom: 0; }
+    .service-name { font-size: 1.6rem; font-weight: 700; margin-bottom: 1rem; letter-spacing: -0.5px;}
+    .service-desc { color: var(--text-secondary); line-height: 1.7; font-size: 1.05rem; }
+    .service-card.expanded .service-basic { flex: 0.5; }
+
+    /* Pricing Section */
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; align-items: center; }
+    .pricing-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 30px;
+      padding: 4rem 3rem;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .pricing-card:hover { transform: translateY(-10px); }
+    .pricing-card.featured { border-color: var(--accent-1); background: rgba(0, 240, 255, 0.03); transform: scale(1.05); padding: 5rem 3rem; position: relative;}
+    .pricing-card.featured::before { content: 'MOST POPULAR'; position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); background: var(--accent-1); color: #000; padding: 0.5rem 1.5rem; border-radius: 50px; font-weight: 700; font-size: 0.85rem; letter-spacing: 1px; }
+    @media (max-width: 1024px) { .pricing-card.featured { transform: scale(1); padding: 4rem 3rem; } }
+    .pricing-tier { font-size: 1.2rem; font-weight: 600; margin-bottom: 1rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 2px; }
+    .pricing-card.featured .pricing-tier { color: var(--accent-1); }
+    .pricing-price { font-size: 4rem; font-weight: 800; margin-bottom: 2.5rem; letter-spacing: -2px; }
+    .pricing-price span { font-size: 1.2rem; color: var(--text-secondary); font-weight: 400; letter-spacing: 0; }
+    .pricing-features { list-style: none; margin-bottom: 3.5rem; }
+    .pricing-features li { margin-bottom: 1.2rem; color: var(--text-primary); display: flex; align-items: center; gap: 15px; font-size: 1.05rem;}
+    .pricing-features li i { color: var(--accent-1); font-size: 1.2rem; }
+    .pricing-btn { width: 100%; padding: 1.2rem; border-radius: 50px; border: 1px solid var(--card-border); background: rgba(255,255,255,0.05); color: #fff; font-weight: 600; cursor: pointer; transition: all 0.3s ease; font-size: 1.1rem; }
+    .pricing-card.featured .pricing-btn { background: var(--accent-1); color: #000; border: none; box-shadow: 0 10px 20px rgba(0, 240, 255, 0.2); }
+    .pricing-btn:hover { background: #fff; color: #000; }
+
+    /* Testimonials Section */
+    .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; }
+    .testi-card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 100%);
+      border: 1px solid var(--card-border);
+      padding: 3rem;
+      border-radius: 24px;
+      position: relative;
+    }
+    .testi-quote { font-style: italic; color: #fff; margin-bottom: 2rem; line-height: 1.8; font-size: 1.15rem; }
+    .testi-author { display: flex; align-items: center; gap: 20px; }
+    .testi-author img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent-1); }
+    .testi-name { font-weight: 700; font-size: 1.1rem; }
+    .testi-role { font-size: 0.95rem; color: var(--text-secondary); margin-top: 0.2rem; }
+    .quote-icon { position: absolute; top: 2rem; right: 2rem; font-size: 4rem; color: rgba(255,255,255,0.03); }
+
+    /* Contact Section */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 5rem;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 30px;
+      padding: 5rem;
+      backdrop-filter: blur(10px);
+    }
+    @media (max-width: 900px) { .contact-wrapper { grid-template-columns: 1fr; padding: 3rem; gap: 3rem; } }
+    .contact-info h3 { font-size: 2.5rem; margin-bottom: 1.5rem; font-weight: 800; letter-spacing: -1px; }
+    .contact-info p { color: var(--text-secondary); margin-bottom: 3rem; line-height: 1.7; font-size: 1.1rem; }
+    .contact-item { display: flex; align-items: center; gap: 20px; margin-bottom: 2rem; font-size: 1.15rem; font-weight: 600; }
+    .contact-item i { color: var(--accent-1); font-size: 1.5rem; width: 40px; height: 40px; background: rgba(0, 240, 255, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    
+    .contact-form { display: flex; flex-direction: column; gap: 2rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; gap: 2rem;} }
+    .form-group { display: flex; flex-direction: column; gap: 0.8rem; }
+    .form-group label { font-size: 0.95rem; color: #fff; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+    .form-group input, .form-group textarea {
+      background: rgba(0,0,0,0.3);
+      border: 1px solid var(--card-border);
+      padding: 1.2rem;
+      border-radius: 16px;
+      color: white;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.3s;
+      font-size: 1.05rem;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--accent-1); background: rgba(0,0,0,0.6); box-shadow: 0 0 20px rgba(0, 240, 255, 0.1); }
+    .form-group textarea { resize: vertical; min-height: 150px; }
+    .submit-btn {
+      background: linear-gradient(45deg, var(--accent-1), #00a2ff);
+      color: #000;
+      border: none;
+      padding: 1.2rem;
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+    .submit-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0, 240, 255, 0.3); }
+
+    /* Animations */
+    @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes scaleIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    
+    .animate-scale { animation: scaleIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-slide { opacity: 0; animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-fade { opacity: 0; animation: fade 1s ease forwards; }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--card-border);
+      padding: 4rem 2rem;
+      text-align: center;
+      margin-top: 4rem;
+    }
+    .footer-logo { font-size: 2rem; font-weight: 800; margin-bottom: 1rem; display: inline-block; }
+    .footer-logo span { color: var(--accent-1); }
+    .footer p { color: var(--text-secondary); }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useRef, useEffect } = React;
+
+    const Nav = () => (
+      <nav className="navbar animate-fade">
+        <a href="#" className="nav-logo">Nexus<span>.</span></a>
+        <div className="nav-links">
+          <a href="#about">About</a>
+          <a href="#team">Team</a>
+          <a href="#services">Services</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    );
+
+    const Hero = () => (
+      <section className="hero-section">
+        <div className="hero-badge animate-slide">🔥 We build the future</div>
+        <h1 className="hero-title animate-scale">Digital Experiences,<br/><span>Elevated.</span></h1>
+        <p className="hero-subtitle animate-slide" style={{ animationDelay: '0.2s' }}>Award-winning design meets high-performance engineering. We turn complex ideas into elegant, fully immersive digital realities.</p>
+        <div className="hero-cta animate-slide" style={{ animationDelay: '0.4s' }}>
+          <a href="#contact" className="btn-primary">Start a Project</a>
+          <a href="#team" className="btn-secondary">Meet The Team</a>
+        </div>
+      </section>
+    );
+
+    const TechStack = () => (
+      <div className="tech-marquee animate-fade" style={{ animationDelay: '0.6s' }}>
+        <div className="tech-track">
+          <span>React.js</span><span>Node.js</span><span>Three.js</span><span>WebGL</span><span>Tailwind</span><span>Framer</span><span>TypeScript</span><span>Next.js</span>
+          {/* Duplicate for seamless loop */}
+          <span>React.js</span><span>Node.js</span><span>Three.js</span><span>WebGL</span><span>Tailwind</span><span>Framer</span><span>TypeScript</span><span>Next.js</span>
+        </div>
+      </div>
+    );
+
+    const ProfileCard = ({ name, role, details, image, accentColor, delay }) => {
+      const cardRef = useRef(null);
+      const [rotateX, setRotateX] = useState(0);
+      const [rotateY, setRotateY] = useState(0);
+
+      const handleMouseMove = (e) => {
+        if (!cardRef.current) return;
+        const card = cardRef.current;
+        const box = card.getBoundingClientRect();
+        const x = e.clientX - box.left - box.width / 2;
+        const y = e.clientY - box.top - box.height / 2;
+        const multiplier = 20; 
+        setRotateX(-(y / box.height) * multiplier);
+        setRotateY((x / box.width) * multiplier);
+      };
+
+      const handleMouseLeave = () => {
+        setRotateX(0);
+        setRotateY(0);
+      };
+
+      return (
+        <div className="tilt-card-wrapper animate-slide" style={{ animationDelay: `${delay}s` }}>
+          <div 
+            ref={cardRef}
+            className="tilt-card"
+            onMouseMove={handleMouseMove}
+            onMouseLeave={handleMouseLeave}
+            style={{ transform: `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)` }}
+          >
+            <div className="profile-img-container" style={{ background: `linear-gradient(135deg, ${accentColor}, #111)` }}>
+              <img src={image} alt={name} className="profile-img" />
+            </div>
+            <h2 className="profile-name">{name}</h2>
+            <h3 className="profile-role" style={{ color: accentColor }}>{role}</h3>
+            <p className="profile-details">{details}</p>
+            <div className="social-links">
+              <a href="#" className="social-icon" style={{ '--accent-1': accentColor }}><i className="fab fa-github"></i></a>
+              <a href="#" className="social-icon" style={{ '--accent-1': accentColor }}><i className="fab fa-linkedin-in"></i></a>
+              <a href="#" className="social-icon" style={{ '--accent-1': accentColor }}><i className="fab fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    const About = () => (
+      <section id="about" className="section-container">
+        <div className="section-header animate-slide">
+          <span className="section-label">Our Story</span>
+          <h2 className="section-title">Who We Are</h2>
+        </div>
+        <div className="about-content animate-slide" style={{ animationDelay: '0.2s' }}>
+          <p>
+            Welcome to <strong>Nexus Collective</strong>. We are a boutique digital agency formed by two industry veterans who share an obsession for pushing the boundaries of web technology and aesthetics. 
+            <br/><br/>
+            Our mission is simple: to bridge the gap between highly complex engineering and stunning, intuitive user interfaces. We don't just build websites; we craft <strong>immersive digital experiences</strong> that leave a lasting impact, ensuring your brand stands out in the noisy digital landscape.
+          </p>
+        </div>
+      </section>
+    );
+
+    const Services = () => {
+      const [expandedIdx, setExpandedIdx] = useState(null);
+
+      const services = [
+        { 
+          icon: "fa-code", 
+          title: "Web Engineering", 
+          desc: "Building highly interactive, scalable, and secure React applications tailored to your business needs.",
+          details: ["Custom React & Next.js Frontends", "Node.js & Express API Development", "Database Architecture (SQL/NoSQL)", "Cloud Deployment (AWS, Vercel)"]
+        },
+        { 
+          icon: "fa-pen-nib", 
+          title: "UI/UX & Branding", 
+          desc: "Crafting visually stunning, user-centric interfaces and immersive 3D experiences that convert.",
+          details: ["Wireframing & Prototyping", "High-Fidelity UI Design", "3D WebGL Interactions", "Brand Identity & Guidelines"]
+        },
+        { 
+          icon: "fa-mobile-screen-button", 
+          title: "Mobile Apps", 
+          desc: "Cross-platform mobile applications that run smoothly on iOS and Android with native performance.",
+          details: ["React Native Development", "iOS & Android Deployment", "App Store Optimization", "Offline-First Architectures"]
+        },
+        { 
+          icon: "fa-rocket", 
+          title: "Optimization", 
+          desc: "Lightning fast loading speeds, flawless SEO architectures, and buttery smooth 60fps animations.",
+          details: ["Core Web Vitals Improvement", "Lighthouse Score Optimization", "Advanced Technical SEO", "Asset Compression & Caching"]
+        }
+      ];
+
+      return (
+        <section id="services" className="section-container">
+          <div className="section-header animate-slide">
+            <span className="section-label">Expertise</span>
+            <h2 className="section-title">What We Do</h2>
+          </div>
+          <div className="services-grid">
+            {services.map((svc, idx) => {
+              const isExpanded = expandedIdx === idx;
+              return (
+                <div 
+                  key={idx} 
+                  className={`service-card animate-slide ${isExpanded ? 'expanded' : ''}`} 
+                  style={{ animationDelay: `${0.2 + (idx * 0.1)}s` }}
+                  onClick={() => setExpandedIdx(isExpanded ? null : idx)}
+                >
+                  <div className="service-basic">
+                    <div className="service-icon"><i className={`fas ${svc.icon}`}></i></div>
+                    <h3 className="service-name">{svc.title}</h3>
+                    <p className="service-desc">{svc.desc}</p>
+                    {!isExpanded && <div style={{marginTop: '1.5rem', color: 'var(--accent-1)', fontSize: '0.85rem', fontWeight: 'bold', letterSpacing: '1px'}}>CLICK TO EXPAND <i className="fas fa-chevron-down"></i></div>}
+                  </div>
+                  
+                  <div className="service-details">
+                    <h4>What's Included:</h4>
+                    <ul>
+                      {svc.details.map((detail, dIdx) => (
+                        <li key={dIdx}><i className="fas fa-check"></i> {detail}</li>
+                      ))}
+                    </ul>
+                    <div className="close-btn" onClick={(e) => { e.stopPropagation(); setExpandedIdx(null); }}>
+                      <i className="fas fa-times"></i> Close Details
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      );
+    };
+
+    const Pricing = () => {
+      const plans = [
+        { tier: "Starter", price: "$999", features: ["Responsive 5-Page Website", "Basic SEO Setup", "Contact Form Integration", "1 Month Technical Support"], featured: false },
+        { tier: "Pro Business", price: "$2,499", features: ["Custom 3D Animations & UX", "Advanced CMS Integration", "Full E-commerce Capabilities", "Priority 24/7 Support"], featured: true },
+        { tier: "Enterprise", price: "Custom", features: ["Fullstack Web Application", "Custom Database Architecture", "Scalable AWS Cloud Hosting", "Dedicated Engineering Team"], featured: false }
+      ];
+
+      return (
+        <section id="pricing" className="section-container">
+          <div className="section-header animate-slide">
+            <span className="section-label">Investment</span>
+            <h2 className="section-title">Transparent Pricing</h2>
+          </div>
+          <div className="pricing-grid">
+            {plans.map((plan, i) => (
+              <div key={i} className={`pricing-card animate-slide ${plan.featured ? 'featured' : ''}`} style={{ animationDelay: `${0.2 + (i*0.1)}s`}}>
+                <h3 className="pricing-tier">{plan.tier}</h3>
+                <div className="pricing-price">{plan.price}<span>{plan.price !== "Custom" ? " / project" : ""}</span></div>
+                <ul className="pricing-features">
+                  {plan.features.map((f, j) => <li key={j}><i className="fas fa-check-circle"></i> {f}</li>)}
+                </ul>
+                <button className="pricing-btn">Get Started</button>
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    };
+
+    const Testimonials = () => {
+      const reviews = [
+        { quote: "Nexus Collective completely transformed our brand. The 3D elements they added to our landing page increased our user retention and conversion rate by 40%!", name: "Sarah Jenkins", role: "CEO, TechFlow", img: "https://i.pravatar.cc/150?img=5" },
+        { quote: "Alex and Elena are an absolute dream team. The code is flawless, scalable, and the design is out of this world. Highly recommend for any serious startup.", name: "David Kim", role: "Founder, Innovate AI", img: "https://i.pravatar.cc/150?img=11" }
+      ];
+
+      return (
+        <section className="section-container">
+          <div className="section-header animate-slide">
+            <span className="section-label">Reviews</span>
+            <h2 className="section-title">Client Testimonials</h2>
+          </div>
+          <div className="testi-grid">
+            {reviews.map((rev, i) => (
+              <div key={i} className="testi-card animate-slide" style={{ animationDelay: `${0.2 + (i*0.1)}s`}}>
+                <i className="fas fa-quote-right quote-icon"></i>
+                <p className="testi-quote">"{rev.quote}"</p>
+                <div className="testi-author">
+                  <img src={rev.img} alt={rev.name} />
+                  <div>
+                    <div className="testi-name">{rev.name}</div>
+                    <div className="testi-role">{rev.role}</div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    };
+
+    const Contact = () => {
+      return (
+        <section id="contact" className="section-container">
+          <div className="section-header animate-slide">
+            <span className="section-label">Contact</span>
+            <h2 className="section-title">Get In Touch</h2>
+          </div>
+          <div className="contact-wrapper animate-slide" style={{ animationDelay: '0.2s' }}>
+            <div className="contact-info">
+              <h3>Let's build something amazing together.</h3>
+              <p>Ready to take your digital presence to the next level? Drop us a message detailing your project and we'll get back to you within 24 hours.</p>
+              
+              <div className="contact-item"><i className="fas fa-envelope"></i> hello@nexuscollective.dev</div>
+              <div className="contact-item"><i className="fas fa-phone"></i> +1 (555) 123-4567</div>
+              <div className="contact-item"><i className="fas fa-location-dot"></i> Cyber City, Tokyo, JP</div>
+            </div>
+            
+            <form className="contact-form" onSubmit={(e) => { e.preventDefault(); alert('Message sent successfully!'); }}>
+              <div className="form-row">
+                <div className="form-group">
+                  <label>First Name</label>
+                  <input type="text" placeholder="John" required />
+                </div>
+                <div className="form-group">
+                  <label>Last Name</label>
+                  <input type="text" placeholder="Doe" required />
+                </div>
+              </div>
+              <div className="form-group">
+                <label>Email Address</label>
+                <input type="email" placeholder="john@example.com" required />
+              </div>
+              <div className="form-group">
+                <label>Message</label>
+                <textarea placeholder="Tell us about your project timeline and budget..." required></textarea>
+              </div>
+              <button type="submit" className="submit-btn">Send Message <i className="fas fa-paper-plane"></i></button>
+            </form>
+          </div>
+        </section>
+      );
+    };
+
+    const App = () => {
+      return (
+        <>
+          <Nav />
+          <div className="app-container">
+            <Hero />
+          </div>
+          
+          <TechStack />
+          
+          <div className="app-container">
+            <section id="team" className="section-container">
+              <div className="section-header animate-slide">
+                <span className="section-label">Leadership</span>
+                <h2 className="section-title">Meet The Founders</h2>
+              </div>
+              <div className="profiles-grid">
+                <ProfileCard 
+                  name="Alex Chen"
+                  role="Fullstack Architect"
+                  details="Specializing in scalable cloud infrastructure, WebGL 3D rendering, and modern React architectures. Bringing data to life through code."
+                  image="public/person_one.png"
+                  accentColor="#00f0ff"
+                  delay={0.1}
+                />
+                <ProfileCard 
+                  name="Elena Rostova"
+                  role="UI/UX Director"
+                  details="Award-winning designer focused on glassmorphism, fluid micro-interactions, and creating immersive user journeys that convert."
+                  image="public/person_two.png"
+                  accentColor="#ff003c"
+                  delay={0.3}
+                />
+              </div>
+            </section>
+            
+            <About />
+            <Services />
+            <Pricing />
+            <Testimonials />
+            <Contact />
+          </div>
+
+          <footer className="footer">
+            <div className="footer-logo">Nexus<span>.</span></div>
+            <p>&copy; 2026 Nexus Collective. All rights reserved. Crafted with React & CSS3.</p>
+          </footer>
+        </>
+      );
+    };
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
